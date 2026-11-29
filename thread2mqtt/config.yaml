@@ -1,0 +1,41 @@
+name: "Thread2MQTT"
+version: "0.5.0"
+slug: "thread2mqtt"
+description: "Rust Thread & Matter debugger, live mesh map, 2.4 GHz RF spectrum analyzer and HA MQTT Discovery bridge"
+url: "https://github.com/ravindrajob/thread2mqtt"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: "mdi:lan"
+panel_title: "Thread2MQTT"
+ports:
+  8099/tcp: 8099
+ports_description:
+  8099/tcp: "Web UI & Prometheus /metrics"
+options:
+  demo_mode: true
+  poll_secs: 15
+  read_only_mode: true
+  allow_commissioning: false
+  otbr_rest_url: "http://core-openthread-border-router:8081"
+  matter_ws_url: "ws://core-matter-server:5580/ws"
+  mqtt_host: "core-mosquitto"
+  mqtt_port: 1883
+  mqtt_base_topic: "thread2mqtt"
+  ha_discovery_prefix: "homeassistant"
+schema:
+  demo_mode: bool
+  poll_secs: int(5,300)
+  read_only_mode: bool
+  allow_commissioning: bool
+  otbr_rest_url: str?
+  matter_ws_url: str?
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_base_topic: str?
+  ha_discovery_prefix: str?

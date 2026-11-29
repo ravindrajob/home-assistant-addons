@@ -1,0 +1,31 @@
+configuration:
+  demo_mode:
+    name: Mode démo
+    description: Lance un maillage Thread/Matter synthétique à 6 nœuds sans matériel requis.
+  poll_secs:
+    name: Intervalle de sondage (secondes)
+    description: Fréquence de rafraîchissement entre 5 et 300 secondes.
+  read_only_mode:
+    name: Mode lecture seule
+    description: Bloque toute action de commande tant que non désactivé explicitement.
+  allow_commissioning:
+    name: Autoriser l'appairage
+    description: Active l'appairage Matter depuis l'interface Web.
+  otbr_rest_url:
+    name: URL REST OTBR
+    description: Adresse REST de l'OpenThread Border Router (ex. http://core-openthread-border-router:8081).
+  matter_ws_url:
+    name: URL WebSocket Matter Server
+    description: Adresse WS de python-matter-server (ex. ws://core-matter-server:5580/ws).
+  mqtt_host:
+    name: Hôte broker MQTT
+    description: Nom d'hôte du broker MQTT pour HA Discovery (ex. core-mosquitto).
+  mqtt_port:
+    name: Port broker MQTT
+    description: Port TCP MQTT (1883 par défaut).
+  mqtt_base_topic:
+    name: Topic MQTT racine
+    description: Topic racine publié par Thread2MQTT.
+  ha_discovery_prefix:
+    name: Préfixe HA Discovery
+    description: Préfixe MQTT Discovery Home Assistant (homeassistant par défaut).

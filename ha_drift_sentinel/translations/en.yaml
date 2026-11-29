@@ -1,0 +1,13 @@
+configuration:
+  demo_mode:
+    name: Demo mode
+    description: Run self-contained offline synthetic drift audit and exit.
+  auto_heal:
+    name: Allowlisted auto-heal
+    description: Execute allowlisted Home Assistant remediation calls when a drift is detected (disabled by default).
+  config_file:
+    name: Config YAML path
+    description: Path to the Golden State YAML file inside the add-on config folder.
+  alert_webhook_url:
+    name: Alert webhook URL (optional)
+    description: Optional webhook URL notified when a critical drift is found.

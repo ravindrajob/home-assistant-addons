@@ -1,0 +1,19 @@
+configuration:
+  demo_mode:
+    name: Demo mode
+    description: Run unprivileged zero-hardware demo dashboard and Prometheus metrics.
+  interface:
+    name: Capture network interface
+    description: Host network interface carrying Matter UDP/5540 traffic (e.g. eth0).
+  bridge_ip:
+    name: Matter bridge IP
+    description: IP address of your Home Assistant Matter Hub or python-matter-server bridge.
+  bridge_health_url:
+    name: Bridge HTTP health URL (optional)
+    description: Local HTTP health endpoint used to separate §4.11 Standalone ACKs from outages.
+  ack_timeout_ms:
+    name: ACK timeout (ms)
+    description: MRP burst timeout window before incrementing unanswered delta (500-10000 ms).
+  auto_discover_prefix:
+    name: Auto-discover controller prefix (optional)
+    description: Optional IP prefix to automatically track Matter controllers on your LAN.

@@ -1,0 +1,32 @@
+name: "Matter Echo Delta Exporter"
+version: "1.0.0"
+slug: "matter_echo_delta_exporter"
+description: "Passive Rust kernel BPF exporter monitoring encrypted Matter UDP/5540 & mDNS traffic without decrypting it"
+url: "https://github.com/ravindrajob/matter-echo-delta-exporter"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+host_network: true
+ingress: true
+ingress_port: 9124
+panel_icon: "mdi:chart-bell-curve-cumulative"
+panel_title: "Matter BPF"
+privileged:
+  - NET_RAW
+options:
+  demo_mode: true
+  interface: "eth0"
+  bridge_ip: "198.51.100.20"
+  bridge_health_url: "http://127.0.0.1:8482/"
+  ack_timeout_ms: 1800
+  auto_discover_prefix: ""
+schema:
+  demo_mode: bool
+  interface: str
+  bridge_ip: str
+  bridge_health_url: str?
+  ack_timeout_ms: int(500,10000)
+  auto_discover_prefix: str?

@@ -1,0 +1,13 @@
+configuration:
+  demo_mode:
+    name: Mode démo
+    description: Exécute un audit synthétique hors-ligne de démonstration puis s'arrête.
+  auto_heal:
+    name: Auto-réparation sur liste blanche
+    description: Exécute les actions de remédiation Home Assistant autorisées lors d'une dérive (désactivé par défaut).
+  config_file:
+    name: Chemin fichier YAML
+    description: Chemin du fichier Golden State YAML dans le dossier de configuration de l'add-on.
+  alert_webhook_url:
+    name: URL webhook d'alerte (optionnel)
+    description: Webhook optionnel appelé en cas de dérive critique détectée.

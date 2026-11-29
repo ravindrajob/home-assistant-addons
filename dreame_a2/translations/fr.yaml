@@ -1,0 +1,10 @@
+configuration:
+  mower_entity_id:
+    name: Entité tondeuse
+    description: Identifiant de l'entité lawn_mower dans Home Assistant (ex. lawn_mower.a2).
+  rain_sensor_entity_id:
+    name: Capteur de pluie (optionnel)
+    description: Entité binary_sensor d'un capteur de pluie physique découplé.
+  api_auth_token:
+    name: Jeton de commande API (optionnel)
+    description: Laisser vide pour la lecture seule ; définir un secret pour autoriser Tonte/Pause/Station.

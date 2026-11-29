@@ -1,0 +1,31 @@
+configuration:
+  demo_mode:
+    name: Demo mode
+    description: Run built-in 6-node synthetic Thread/Matter mesh without live hardware.
+  poll_secs:
+    name: Poll interval (seconds)
+    description: Telemetry refresh interval between 5 and 300 seconds.
+  read_only_mode:
+    name: Read-only mode
+    description: Keep UI strictly read-only until you explicitly opt in to controls.
+  allow_commissioning:
+    name: Allow commissioning
+    description: Enable Matter commissioning controls from the Web UI.
+  otbr_rest_url:
+    name: OTBR REST URL
+    description: OpenThread Border Router REST endpoint (e.g. http://core-openthread-border-router:8081).
+  matter_ws_url:
+    name: Matter Server WebSocket URL
+    description: python-matter-server WS URL (e.g. ws://core-matter-server:5580/ws).
+  mqtt_host:
+    name: MQTT broker host
+    description: MQTT broker hostname for Home Assistant MQTT Discovery (e.g. core-mosquitto).
+  mqtt_port:
+    name: MQTT broker port
+    description: MQTT TCP port (default 1883).
+  mqtt_base_topic:
+    name: MQTT base topic
+    description: Root MQTT topic published by Thread2MQTT.
+  ha_discovery_prefix:
+    name: HA Discovery prefix
+    description: Home Assistant MQTT Discovery prefix (default homeassistant).

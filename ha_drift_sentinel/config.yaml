@@ -1,0 +1,29 @@
+name: "HA Drift Sentinel"
+version: "1.0.0"
+slug: "ha_drift_sentinel"
+description: "Golden State anti-drift engine for Home Assistant, Zigbee2MQTT & Matter with Prometheus /metrics"
+url: "https://github.com/ravindrajob/ha-drift-sentinel"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+homeassistant_api: true
+map:
+  - addon_config:rw
+  - homeassistant_config:ro
+ports:
+  9418/tcp: 9418
+ports_description:
+  9418/tcp: "Prometheus /metrics & /healthz endpoint"
+options:
+  demo_mode: false
+  auto_heal: false
+  config_file: "/config/ha_drift_sentinel.yaml"
+  alert_webhook_url: ""
+schema:
+  demo_mode: bool
+  auto_heal: bool
+  config_file: str
+  alert_webhook_url: url?

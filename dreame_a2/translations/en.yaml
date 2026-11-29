@@ -1,0 +1,10 @@
+configuration:
+  mower_entity_id:
+    name: Mower entity ID
+    description: Home Assistant lawn_mower entity ID (e.g. lawn_mower.a2).
+  rain_sensor_entity_id:
+    name: Rain sensor entity ID (optional)
+    description: Optional binary_sensor entity for an external physical rain sensor.
+  api_auth_token:
+    name: API command token (optional)
+    description: Leave empty for read-only mode; set a secret to allow Start/Pause/Dock actions.

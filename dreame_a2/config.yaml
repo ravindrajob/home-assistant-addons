@@ -1,0 +1,28 @@
+name: "Dreame A2 3D LiDAR Cockpit"
+version: "1.1.0"
+slug: "dreame_a2"
+description: "Offline Three.js 3D LiDAR .pcd viewer and live Home Assistant telemetry bridge for Dreame Roboticmower A2"
+url: "https://github.com/ravindrajob/dreameA2"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ingress: true
+ingress_port: 8000
+panel_icon: "mdi:robot-mower"
+panel_title: "Dreame A2 3D"
+homeassistant_api: true
+ports:
+  8000/tcp: 8000
+ports_description:
+  8000/tcp: "3D WebGL Cockpit & FastAPI backend"
+options:
+  mower_entity_id: "lawn_mower.a2"
+  rain_sensor_entity_id: ""
+  api_auth_token: ""
+schema:
+  mower_entity_id: str
+  rain_sensor_entity_id: str?
+  api_auth_token: password?

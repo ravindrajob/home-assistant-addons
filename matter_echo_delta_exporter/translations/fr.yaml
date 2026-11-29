@@ -1,0 +1,19 @@
+configuration:
+  demo_mode:
+    name: Mode démo
+    description: Lance le tableau de bord et les métriques Prometheus en démo sans capture réseau.
+  interface:
+    name: Interface réseau de capture
+    description: Interface hôte transportant le trafic Matter UDP/5540 (ex. eth0).
+  bridge_ip:
+    name: IP du pont Matter
+    description: Adresse IP de votre pont Matter Hub ou python-matter-server.
+  bridge_health_url:
+    name: URL HTTP de santé du pont (optionnel)
+    description: Endpoint HTTP local permettant de distinguer les Standalone ACKs §4.11 des pannes.
+  ack_timeout_ms:
+    name: Délai d'attente ACK (ms)
+    description: Fenêtre avant incrément du delta sans réponse (500 à 10000 ms).
+  auto_discover_prefix:
+    name: Préfixe d'auto-découverte contrôleurs (optionnel)
+    description: Préfixe IP optionnel pour suivre automatiquement vos contrôleurs Matter sur le LAN.
