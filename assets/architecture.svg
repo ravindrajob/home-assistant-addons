@@ -1,320 +1,362 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Home Assistant OS Add-on Suite Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title desc">
+  <title id="title">Home Assistant Add-ons Repository Architecture — Ravindra JOB</title>
+  <desc id="desc">Technical architecture of the Home Assistant OS add-on repository packaging Thread2MQTT, Dreame A2 3D Cockpit, HA Drift Sentinel, and Matter Echo Delta Exporter with native Ingress and SUPERVISOR_TOKEN authentication.</desc>
+
   <defs>
-    <!-- Canvas background gradient -->
-    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070b14"/>
-      <stop offset="55%" stop-color="#0b1120"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-
-    <!-- Subtle ambient blooms -->
-    <radialGradient id="glowHA" cx="16%" cy="52%" r="38%">
-      <stop offset="0%" stop-color="#18bcf2" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#18bcf2" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowRight" cx="84%" cy="46%" r="42%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Engineering dot grid -->
+    <!-- Ultra-subtle blueprint dot grid (light engineering style) -->
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#94a3b8" fill-opacity="0.13"/>
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.48"/>
     </pattern>
 
-    <!-- Card surfaces -->
-    <linearGradient id="hubCard" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0f1b2e"/>
-      <stop offset="100%" stop-color="#0a1220"/>
-    </linearGradient>
-    <linearGradient id="addonCard" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111a2e"/>
-      <stop offset="100%" stop-color="#0c1424"/>
-    </linearGradient>
-
-    <!-- Accent top lines -->
-    <linearGradient id="haTopLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#18bcf2" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#18bcf2" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#18bcf2" stop-opacity="0"/>
-    </linearGradient>
-
-    <!-- Curve gradients -->
-    <linearGradient id="flowTeal" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#18bcf2" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.95"/>
-    </linearGradient>
-    <linearGradient id="flowSky" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#18bcf2" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
-    </linearGradient>
-    <linearGradient id="flowAmber" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#18bcf2" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.95"/>
-    </linearGradient>
-    <linearGradient id="flowViolet" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#18bcf2" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.95"/>
-    </linearGradient>
-
-    <!-- Soft card shadow -->
-    <filter id="cardShadow" x="-6%" y="-10%" width="112%" height="128%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity="0.55"/>
+    <!-- Soft natural elevation shadow -->
+    <filter id="cardShadow" x="-6%" y="-10%" width="112%" height="126%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.06"/>
     </filter>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+
+    <!-- Crisp directional arrowheads -->
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#4338CA"/>
+    </marker>
+
+    <!-- Thread2MQTT official logo gradients & clip -->
+    <linearGradient id="t2mBg" x1="12%" y1="4%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#60F7D6"/>
+      <stop offset="52%" stop-color="#2CE5C2"/>
+      <stop offset="100%" stop-color="#14D1B7"/>
+    </linearGradient>
+    <clipPath id="t2mThreadDisc">
+      <circle cx="256" cy="146" r="102"/>
+    </clipPath>
+
+    <!-- REAL OFFICIAL BRAND LOGOS -->
+    <symbol id="logo-ha" viewBox="0 0 24 24">
+      <path fill="#18BCF2" d="M22.939 10.627 13.061.749a1.505 1.505 0 0 0-2.121 0l-9.879 9.878C.478 11.21 0 12.363 0 13.187v9c0 .826.675 1.5 1.5 1.5h9.227l-4.063-4.062a2.034 2.034 0 0 1-.664.113c-1.13 0-2.05-.92-2.05-2.05s.92-2.05 2.05-2.05 2.05.92 2.05 2.05c0 .233-.041.456-.113.665l3.163 3.163V9.928a2.05 2.05 0 0 1-1.15-1.84c0-1.13.92-2.05 2.05-2.05s2.05.92 2.05 2.05a2.05 2.05 0 0 1-1.15 1.84v8.127l3.146-3.146A2.051 2.051 0 0 1 18 12.239c1.13 0 2.05.92 2.05 2.05s-.92 2.05-2.05 2.05c-.25 0-.488-.047-.709-.13L12.9 20.602v3.088h9.6c.825 0 1.5-.675 1.5-1.5v-9c0-.825-.477-1.977-1.061-2.561z"/>
+    </symbol>
+
+    <symbol id="logo-docker" viewBox="0 0 24 24">
+      <path fill="#2496ED" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/>
+    </symbol>
+
+    <symbol id="logo-rust" viewBox="0 0 24 24">
+      <path fill="#1E293B" d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/>
+    </symbol>
+
+    <symbol id="logo-prometheus" viewBox="0 0 24 24">
+      <path fill="#E6522C" d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z"/>
+    </symbol>
+
+    <symbol id="logo-grafana" viewBox="0 0 24 24">
+      <path fill="#F46800" d="M23.02 10.59a8.578 8.578 0 0 0-.862-3.034 8.911 8.911 0 0 0-1.789-2.445c.337-1.342-.413-2.505-.413-2.505-1.292-.08-2.113.4-2.416.62-.052-.02-.102-.044-.154-.064-.22-.089-.446-.172-.677-.247-.231-.073-.47-.14-.711-.197a9.867 9.867 0 0 0-.875-.161C14.557.753 12.94 0 12.94 0c-1.804 1.145-2.147 2.744-2.147 2.744l-.018.093c-.098.029-.2.057-.298.088-.138.042-.275.094-.413.143-.138.055-.275.107-.41.166a8.869 8.869 0 0 0-1.557.87l-.063-.029c-2.497-.955-4.716.195-4.716.195-.203 2.658.996 4.33 1.235 4.636a11.608 11.608 0 0 0-.607 2.635C1.636 12.677.953 15.014.953 15.014c1.926 2.214 4.171 2.351 4.171 2.351.003-.002.006-.002.006-.005.285.509.615.994.986 1.446.156.19.32.371.488.548-.704 2.009.099 3.68.099 3.68 2.144.08 3.553-.937 3.849-1.173a9.784 9.784 0 0 0 3.164.501h.08l.055-.003.107-.002.103-.005.003.002c1.01 1.44 2.788 1.646 2.788 1.646 1.264-1.332 1.337-2.653 1.337-2.94v-.058c0-.02-.003-.039-.003-.06.265-.187.52-.387.758-.6a7.875 7.875 0 0 0 1.415-1.7c1.43.083 2.437-.885 2.437-.885-.236-1.49-1.085-2.216-1.264-2.354l-.018-.013-.016-.013a.217.217 0 0 1-.031-.02c.008-.092.016-.18.02-.27.011-.162.016-.323.016-.48v-.253l-.005-.098-.008-.135a1.891 1.891 0 0 0-.01-.13c-.003-.042-.008-.083-.013-.125l-.016-.124-.018-.122a6.215 6.215 0 0 0-2.032-3.73 6.015 6.015 0 0 0-3.222-1.46 6.292 6.292 0 0 0-.85-.048l-.107.002h-.063l-.044.003-.104.008a4.777 4.777 0 0 0-3.335 1.695c-.332.4-.592.84-.768 1.297a4.594 4.594 0 0 0-.312 1.817l.003.091c.005.055.007.11.013.164a3.615 3.615 0 0 0 .698 1.82 3.53 3.53 0 0 0 1.827 1.282c.33.098.66.14.971.137.039 0 .078 0 .114-.002l.063-.003c.02 0 .041-.003.062-.003.034-.002.065-.007.099-.01.007 0 .018-.003.028-.003l.031-.005.06-.008a1.18 1.18 0 0 0 .112-.02c.036-.008.072-.013.109-.024a2.634 2.634 0 0 0 .914-.415c.028-.02.056-.041.085-.065a.248.248 0 0 0 .039-.35.244.244 0 0 0-.309-.06l-.078.042c-.09.044-.184.083-.283.116a2.476 2.476 0 0 1-.475.096c-.028.003-.054.006-.083.006l-.083.002c-.026 0-.054 0-.08-.002l-.102-.006h-.012l-.024.006c-.016-.003-.031-.003-.044-.006-.031-.002-.06-.007-.091-.01a2.59 2.59 0 0 1-.724-.213 2.557 2.557 0 0 1-.667-.438 2.52 2.52 0 0 1-.805-1.475 2.306 2.306 0 0 1-.029-.444l.006-.122v-.023l.002-.031c.003-.021.003-.04.005-.06a3.163 3.163 0 0 1 1.352-2.29 3.12 3.12 0 0 1 .937-.43 2.946 2.946 0 0 1 .776-.101h.06l.07.002.045.003h.026l.07.005a4.041 4.041 0 0 1 1.635.49 3.94 3.94 0 0 1 1.602 1.662 3.77 3.77 0 0 1 .397 1.414l.005.076.003.075c.002.026.002.05.002.075 0 .024.003.052 0 .07v.065l-.002.073-.008.174a6.195 6.195 0 0 1-.08.639 5.1 5.1 0 0 1-.267.927 5.31 5.31 0 0 1-.624 1.13 5.052 5.052 0 0 1-3.237 2.014 4.82 4.82 0 0 1-.649.066l-.039.003h-.287a6.607 6.607 0 0 1-1.716-.265 6.776 6.776 0 0 1-3.4-2.274 6.75 6.75 0 0 1-.746-1.15 6.616 6.616 0 0 1-.714-2.596l-.005-.083-.002-.02v-.056l-.003-.073v-.096l-.003-.104v-.07l.003-.163c.008-.22.026-.45.054-.678a8.707 8.707 0 0 1 .28-1.355c.128-.444.286-.872.473-1.277a7.04 7.04 0 0 1 1.456-2.1 5.925 5.925 0 0 1 .953-.763c.169-.111.343-.213.524-.306.089-.05.182-.091.273-.135.047-.02.093-.042.138-.062a7.177 7.177 0 0 1 .714-.267l.145-.045c.049-.015.098-.026.148-.041.098-.029.197-.052.296-.076.049-.013.1-.02.15-.033l.15-.032.151-.028.076-.013.075-.01.153-.024c.057-.01.114-.013.171-.023l.169-.021c.036-.003.073-.008.106-.01l.073-.008.036-.003.042-.002c.057-.003.114-.008.171-.01l.086-.006h.023l.037-.003.145-.007a7.999 7.999 0 0 1 1.708.125 7.917 7.917 0 0 1 2.048.68 8.253 8.253 0 0 1 1.672 1.09l.09.077.089.078c.06.052.114.107.171.159.057.052.112.106.166.16.052.055.107.107.159.164a8.671 8.671 0 0 1 1.41 1.978c.012.026.028.052.04.078l.04.078.075.156c.023.051.05.1.07.153l.065.15a8.848 8.848 0 0 1 .45 1.34.19.19 0 0 0 .201.142.186.186 0 0 0 .172-.184c.01-.246.002-.532-.024-.856z"/>
+    </symbol>
+
+    <symbol id="logo-linux" viewBox="0 0 24 24">
+      <path fill="#334155" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/>
+    </symbol>
+
+    <symbol id="logo-matter" viewBox="8 11 75 75">
+      <path fill="#0F172A" d="m 31.689717,32.051124 c 2.813363,2.331095 6.157331,3.89845 9.721813,4.556421 V 17.180647 l 3.873694,-2.282955 3.870527,2.282955 V 36.60772 c 3.565364,-0.658847 6.910387,-2.226204 9.725159,-4.556417 l 7.032345,4.154609 c -11.437354,11.557779 -29.852321,11.557779 -41.290025,0 z m 8.546732,49.60988 C 44.314996,65.760441 35.09933,49.470196 19.574984,45.139543 v 8.312381 c 3.383916,1.32244 6.386113,3.496288 8.728705,6.320026 L 11.83076,69.485301 v 4.56907 l 3.873697,2.270836 16.469936,-9.713534 c 1.224356,3.48294 1.56683,7.225375 0.996449,10.879778 z M 70.977694,45.139543 c -15.515726,4.34014 -24.72189,20.626696 -20.643519,36.521461 l 7.047658,-4.15742 c -0.569325,-3.654411 -0.2265,-7.3965 0.996449,-10.87979 l 16.457611,9.701233 3.870711,-2.283125 v -4.55677 L 62.233673,59.77195 c 2.342772,-2.822684 5.34497,-4.996533 8.728708,-6.320026 z"/>
+    </symbol>
+
+    <symbol id="logo-thread2mqtt" viewBox="0 0 512 512">
+      <path d="M164 22 H348 Q360 22 369 31 L481 143 Q490 152 490 164 V348 Q490 360 481 369 L369 481 Q360 490 348 490 H164 Q152 490 143 481 L31 369 Q22 360 22 348 V164 Q22 152 31 143 L143 31 Q152 22 164 22 Z"
+            fill="url(#t2mBg)" stroke="#0BA38E" stroke-width="6"/>
+      <g clip-path="url(#t2mThreadDisc)">
+        <circle cx="256" cy="146" r="102" fill="#0B0F14"/>
+        <rect x="254" y="117" width="21.5" height="136" fill="#FFFFFF"/>
+        <circle cx="288.8" cy="103.9" r="34.8" fill="#FFFFFF"/>
+        <rect x="254" y="103.9" width="34.8" height="34.8" fill="#FFFFFF"/>
+        <path d="M256 117 H222.5 A37.7 37.7 0 1 0 222.5 192.4 V170.7 A16.0 16.0 0 1 1 222.5 138.7 H256 Z" fill="#FFFFFF"/>
+      </g>
+      <g fill="none" stroke="#0B0F14" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="228" y1="274" x2="228" y2="338"/>
+        <polyline points="207,320 228,342 249,320"/>
+        <line x1="284" y1="342" x2="284" y2="278"/>
+        <polyline points="263,296 284,274 305,296"/>
+      </g>
+      <text x="256" y="438" text-anchor="middle" fill="#0B0F14" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="86" font-weight="900" letter-spacing="2.5">MQTT</text>
+    </symbol>
+
+    <clipPath id="canvasClip">
+      <rect x="1" y="1" width="1198" height="658" rx="14"/>
+    </clipPath>
   </defs>
 
-  <!-- Base Canvas -->
-  <rect x="0.5" y="0.5" width="1199" height="599" rx="18" fill="url(#canvasBg)" stroke="#1e293b" stroke-width="1"/>
-  <rect x="1" y="1" width="1198" height="598" rx="17.5" fill="url(#dotGrid)"/>
-  <rect x="1" y="1" width="1198" height="598" rx="17.5" fill="url(#glowHA)"/>
-  <rect x="1" y="1" width="1198" height="598" rx="17.5" fill="url(#glowRight)"/>
+  <!-- Pure White Architectural Canvas -->
+  <g clip-path="url(#canvasClip)">
+    <rect x="0" y="0" width="1200" height="660" fill="#FFFFFF"/>
+    <rect x="0" y="82" width="1200" height="536" fill="url(#dotGrid)"/>
 
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <!-- TOP HEADER BAR                                                          -->
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <g transform="translate(36, 26)">
-    <rect width="38" height="38" rx="10" fill="#0c263d" stroke="#18bcf2" stroke-opacity="0.55" stroke-width="1.2"/>
-    <path d="M19 9 L9 18.5 V29 H29 V18.5 Z" fill="none" stroke="#18bcf2" stroke-width="1.8" stroke-linejoin="round"/>
-    <line x1="19" y1="29" x2="19" y2="19" stroke="#18bcf2" stroke-width="1.6"/>
-    <line x1="19" y1="23" x2="14.5" y2="19.5" stroke="#18bcf2" stroke-width="1.5"/>
-    <line x1="19" y1="21.5" x2="23.5" y2="18" stroke="#18bcf2" stroke-width="1.5"/>
-    <circle cx="19" cy="17.5" r="2" fill="#38bdf8"/>
-    <circle cx="14" cy="19" r="1.6" fill="#38bdf8"/>
-    <circle cx="24" cy="17.5" r="1.6" fill="#38bdf8"/>
-  </g>
+    <!-- ==================== HEADER BAR ==================== -->
+    <rect x="0" y="0" width="1200" height="82" fill="#F8FAFC"/>
+    <line x1="0" y1="82" x2="1200" y2="82" stroke="#E2E8F0" stroke-width="1"/>
 
-  <text x="88" y="44" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="19" font-weight="700">Home Assistant OS · Add-on Suite</text>
-  <text x="88" y="63" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12">Local-first smart-home observability &amp; tooling · Zero cloud · amd64 / aarch64</text>
+    <rect x="24" y="18" width="46" height="46" rx="11" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1"/>
+    <use href="#logo-ha" x="32" y="26" width="30" height="30"/>
 
-  <!-- Right header pills (generous padding for all OS fonts) -->
-  <g transform="translate(744, 30)">
-    <rect x="0" y="0" width="128" height="28" rx="14" fill="#082f49" stroke="#18bcf2" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="16" cy="14" r="3.5" fill="#18bcf2"/>
-    <text x="27" y="18" fill="#bae6fd" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11.2" font-weight="600">1-Click Store</text>
+    <text x="84" y="39" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.2">Home Assistant OS — Local-First Add-on Repository</text>
+    <text x="84" y="60" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400">One-click Supervisor packaging · Native Ingress Sidebar UI · Automatic SUPERVISOR_TOKEN auth · Safe demo mode default</text>
 
-    <rect x="138" y="0" width="166" height="28" rx="14" fill="#052e2b" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="154" cy="14" r="3.5" fill="#2dd4bf"/>
-    <text x="165" y="18" fill="#99f6e4" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="600">SUPERVISOR_TOKEN</text>
-
-    <rect x="314" y="0" width="106" height="28" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
-    <text x="367" y="18" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11.2" font-weight="600" text-anchor="middle">MIT · Local</text>
-  </g>
-
-  <!-- Subtle header divider -->
-  <line x1="36" y1="84" x2="1164" y2="84" stroke="#1e293b" stroke-width="1"/>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <!-- LEFT CORE HUB: HOME ASSISTANT OS SUPERVISOR                             -->
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <g filter="url(#cardShadow)">
-    <rect x="36" y="106" width="292" height="444" rx="16" fill="url(#hubCard)" stroke="#1e3a5f" stroke-width="1.2"/>
-    <rect x="64" y="106" width="236" height="2" rx="1" fill="url(#haTopLine)"/>
-  </g>
-
-  <!-- Hub title block -->
-  <g transform="translate(56, 130)">
-    <rect width="46" height="46" rx="12" fill="#082f49" stroke="#18bcf2" stroke-opacity="0.5" stroke-width="1.2"/>
-    <path d="M23 11 L11 22 V35 H35 V22 Z" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
-    <line x1="23" y1="35" x2="23" y2="23" stroke="#38bdf8" stroke-width="1.8"/>
-    <line x1="23" y1="27.5" x2="17.5" y2="23" stroke="#38bdf8" stroke-width="1.6"/>
-    <line x1="23" y1="26" x2="28.5" y2="21.5" stroke="#38bdf8" stroke-width="1.6"/>
-    <circle cx="23" cy="21" r="2.2" fill="#7dd3fc"/>
-    <circle cx="17" cy="22.5" r="1.8" fill="#7dd3fc"/>
-    <circle cx="29" cy="21" r="1.8" fill="#7dd3fc"/>
-
-    <text x="58" y="20" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="15.5" font-weight="700">Home Assistant OS</text>
-    <text x="58" y="38" fill="#7dd3fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11.5">Supervisor &amp; Ingress Core</text>
-  </g>
-
-  <!-- Internal architecture layers inside Hub -->
-  <g transform="translate(56, 200)">
-    <!-- Layer 1 -->
-    <rect x="0" y="0" width="252" height="72" rx="11" fill="#0b1526" stroke="#1e293b" stroke-width="1"/>
-    <rect x="12" y="16" width="3" height="40" rx="1.5" fill="#18bcf2"/>
-    <text x="26" y="32" fill="#e2e8f0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.8" font-weight="600">Native Sidebar Ingress</text>
-    <text x="26" y="52" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11">Zero exposed port · HA SSO auth</text>
-
-    <!-- Layer 2 -->
-    <rect x="0" y="88" width="252" height="72" rx="11" fill="#0b1526" stroke="#1e293b" stroke-width="1"/>
-    <rect x="12" y="104" width="3" height="40" rx="1.5" fill="#2dd4bf"/>
-    <text x="26" y="120" fill="#e2e8f0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.8" font-weight="600">Zero-Secret Auth Bridge</text>
-    <text x="26" y="140" fill="#5eead4" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.8">SUPERVISOR_TOKEN (auto)</text>
-
-    <!-- Layer 3 -->
-    <rect x="0" y="176" width="252" height="72" rx="11" fill="#0b1526" stroke="#1e293b" stroke-width="1"/>
-    <rect x="12" y="192" width="3" height="40" rx="1.5" fill="#818cf8"/>
-    <text x="26" y="208" fill="#e2e8f0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.8" font-weight="600">Typed UI Config (EN / FR)</text>
-    <text x="26" y="228" fill="#a5b4fc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">/data/options.json · safe demo</text>
-  </g>
-
-  <!-- Hub bottom status bar -->
-  <g transform="translate(56, 480)">
-    <rect x="0" y="0" width="252" height="46" rx="10" fill="#07111f" stroke="#1e293b" stroke-width="1"/>
-    <circle cx="18" cy="23" r="4" fill="#22c55e" filter="url(#softGlow)"/>
-    <text x="31" y="27" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.8">4 add-ons · demo_mode ready</text>
-  </g>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <!-- CENTER CUBIC BEZIER SIGNAL BUS                                          -->
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <circle cx="328" cy="252" r="4.5" fill="#18bcf2" filter="url(#softGlow)"/>
-  <circle cx="328" cy="302" r="4.5" fill="#18bcf2" filter="url(#softGlow)"/>
-  <circle cx="328" cy="352" r="4.5" fill="#18bcf2" filter="url(#softGlow)"/>
-  <circle cx="328" cy="402" r="4.5" fill="#18bcf2" filter="url(#softGlow)"/>
-
-  <!-- 4 smooth Bézier curves -->
-  <path d="M 332 252 C 386 252, 380 156, 434 156" fill="none" stroke="url(#flowTeal)" stroke-width="2.2"/>
-  <path d="M 332 302 C 386 302, 380 271, 434 271" fill="none" stroke="url(#flowSky)" stroke-width="2.2"/>
-  <path d="M 332 352 C 386 352, 380 386, 434 386" fill="none" stroke="url(#flowAmber)" stroke-width="2.2"/>
-  <path d="M 332 402 C 386 402, 380 501, 434 501" fill="none" stroke="url(#flowViolet)" stroke-width="2.2"/>
-
-  <!-- Target terminal nodes -->
-  <circle cx="436" cy="156" r="4.5" fill="#2dd4bf" filter="url(#softGlow)"/>
-  <circle cx="436" cy="271" r="4.5" fill="#38bdf8" filter="url(#softGlow)"/>
-  <circle cx="436" cy="386" r="4.5" fill="#f59e0b" filter="url(#softGlow)"/>
-  <circle cx="436" cy="501" r="4.5" fill="#c084fc" filter="url(#softGlow)"/>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <!-- RIGHT COLUMN: 4 MODERN ADD-ON CARDS (3-row zero-overlap layout)         -->
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-  <!-- CARD 1: Thread2MQTT -->
-  <g transform="translate(442, 106)" filter="url(#cardShadow)">
-    <rect x="0" y="0" width="722" height="100" rx="14" fill="url(#addonCard)" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="0" y="16" width="4" height="68" rx="2" fill="#2dd4bf"/>
-
-    <!-- Mesh icon squircle -->
-    <g transform="translate(20, 26)">
-      <rect width="48" height="48" rx="12" fill="#042f2e" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.1"/>
-      <line x1="24" y1="13" x2="14" y2="27" stroke="#2dd4bf" stroke-width="1.6"/>
-      <line x1="24" y1="13" x2="34" y2="27" stroke="#2dd4bf" stroke-width="1.6"/>
-      <line x1="14" y1="27" x2="34" y2="27" stroke="#5eead4" stroke-width="1.3" stroke-opacity="0.7"/>
-      <line x1="14" y1="27" x2="24" y2="36" stroke="#2dd4bf" stroke-width="1.5"/>
-      <line x1="34" y1="27" x2="24" y2="36" stroke="#2dd4bf" stroke-width="1.5"/>
-      <circle cx="24" cy="13" r="3.4" fill="#2dd4bf"/>
-      <circle cx="14" cy="27" r="3" fill="#99f6e4"/>
-      <circle cx="34" cy="27" r="3" fill="#99f6e4"/>
-      <circle cx="24" cy="36" r="2.8" fill="#5eead4"/>
+    <!-- Clean Metadata Pills (Top Right) -->
+    <g class="chip">
+      <rect x="898" y="27" width="130" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <text x="963" y="44" text-anchor="middle" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">amd64 · aarch64</text>
+    </g>
+    <g class="chip">
+      <rect x="1036" y="27" width="52" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="1062" y="44" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">MIT</text>
+    </g>
+    <g class="chip">
+      <rect x="1096" y="27" width="80" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <text x="1136" y="44" text-anchor="middle" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">4 Add-ons</text>
     </g>
 
-    <!-- Row 1: Title + Top-Right Port Badge -->
-    <text x="84" y="33" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="700">Thread2MQTT</text>
-    <rect x="576" y="14" width="128" height="26" rx="8" fill="#042f2e" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="640" y="31" fill="#5eead4" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2" font-weight="700" text-anchor="middle">Ingress :8099</text>
-
-    <!-- Row 2: Clean Full-Width Subtitle -->
-    <text x="84" y="55" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12">OTBR &amp; Matter-over-Thread live mesh map, 2.4 GHz RF spectrum &amp; MQTT Discovery</text>
-
-    <!-- Row 3: Tech Pills -->
-    <rect x="84" y="68" width="126" height="20" rx="6" fill="#042f2e" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="0.9"/>
-    <text x="147" y="81.5" fill="#5eead4" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">RUST · 0 CRATES</text>
-    <rect x="218" y="68" width="96" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="266" y="81.5" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">&lt; 1 MB RSS</text>
-    <rect x="322" y="68" width="112" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="378" y="81.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">HA DISCOVERY</text>
-  </g>
-
-  <!-- CARD 2: Dreame A2 3D Cockpit -->
-  <g transform="translate(442, 221)" filter="url(#cardShadow)">
-    <rect x="0" y="0" width="722" height="100" rx="14" fill="url(#addonCard)" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="0" y="16" width="4" height="68" rx="2" fill="#38bdf8"/>
-
-    <!-- 3D LiDAR cube icon squircle -->
-    <g transform="translate(20, 26)">
-      <rect width="48" height="48" rx="12" fill="#082f49" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.1"/>
-      <polygon points="24,11 36,18 36,31 24,38 12,31 12,18" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
-      <line x1="12" y1="18" x2="24" y2="25" stroke="#7dd3fc" stroke-width="1.3"/>
-      <line x1="36" y1="18" x2="24" y2="25" stroke="#7dd3fc" stroke-width="1.3"/>
-      <line x1="24" y1="25" x2="24" y2="38" stroke="#7dd3fc" stroke-width="1.3"/>
-      <circle cx="24" cy="25" r="2.2" fill="#bae6fd"/>
+    <!-- ==================== ZONE 1: HOME ASSISTANT OS HOST (LEFT) ==================== -->
+    <rect x="24" y="106" width="316" height="492" rx="12" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/>
+    <g class="chip">
+      <rect x="38" y="95" width="214" height="22" rx="6" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1"/>
+      <text x="145" y="110" text-anchor="middle" fill="#0369A1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">1. HOME ASSISTANT OS HOST</text>
     </g>
 
-    <!-- Row 1 -->
-    <text x="84" y="33" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="700">Dreame A2 3D Cockpit</text>
-    <rect x="576" y="14" width="128" height="26" rx="8" fill="#082f49" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="640" y="31" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2" font-weight="700" text-anchor="middle">Ingress :8000</text>
+    <!-- Main Host White Card -->
+    <rect x="38" y="128" width="288" height="416" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#cardShadow)"/>
 
-    <!-- Row 2 -->
-    <text x="84" y="55" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12">Offline .pcd 3D LiDAR point-cloud viewer &amp; fail-closed HA telemetry bridge</text>
+    <!-- Official Home Assistant Logo + Title -->
+    <use href="#logo-ha" x="56" y="148" width="46" height="46"/>
+    <text x="114" y="168" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700">Home Assistant OS</text>
+    <text x="114" y="187" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500">Supervisor &amp; Add-on Store</text>
+    <line x1="54" y1="212" x2="310" y2="212" stroke="#E2E8F0" stroke-width="1"/>
 
-    <!-- Row 3 -->
-    <rect x="84" y="68" width="136" height="20" rx="6" fill="#082f49" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="0.9"/>
-    <text x="152" y="81.5" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">WEBGL · THREE.JS</text>
-    <rect x="228" y="68" width="76" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="266" y="81.5" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">0 CDN</text>
-    <rect x="312" y="68" width="126" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="375" y="81.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">FASTAPI BRIDGE</text>
-  </g>
+    <!-- Layer 1: Native Ingress Proxy -->
+    <rect x="54" y="228" width="256" height="84" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="54" y="228" width="4" height="84" rx="2" fill="#0284C7"/>
+    <text x="70" y="250" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Native Ingress Proxy</text>
+    <text x="70" y="270" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Sidebar Web UI with HA session RBAC</text>
+    <text x="70" y="291" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">Zero extra exposed LAN ports</text>
 
-  <!-- CARD 3: HA Drift Sentinel -->
-  <g transform="translate(442, 336)" filter="url(#cardShadow)">
-    <rect x="0" y="0" width="722" height="100" rx="14" fill="url(#addonCard)" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="0" y="16" width="4" height="68" rx="2" fill="#f59e0b"/>
+    <!-- Layer 2: SUPERVISOR_TOKEN -->
+    <rect x="54" y="326" width="256" height="84" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="54" y="326" width="4" height="84" rx="2" fill="#0D9488"/>
+    <text x="70" y="348" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">SUPERVISOR_TOKEN</text>
+    <text x="70" y="368" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Auto-injected local REST &amp; WS API auth</text>
+    <text x="70" y="389" fill="#0F766E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">http://supervisor/core/api</text>
 
-    <!-- Shield-check icon squircle -->
-    <g transform="translate(20, 26)">
-      <rect width="48" height="48" rx="12" fill="#2e1d06" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.1"/>
-      <path d="M24 11 L35 15.5 V24 C35 31 30 35.8 24 38 C18 35.8 13 31 13 24 V15.5 Z" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M18.5 24.5 L22.2 28.2 L29.8 20.4" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Layer 3: Isolated OCI Runtime + Official Docker Logo -->
+    <rect x="54" y="424" width="256" height="96" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="54" y="424" width="4" height="96" rx="2" fill="#2496ED"/>
+    <text x="70" y="447" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Isolated Add-on Containers</text>
+    <use href="#logo-docker" x="275" y="434" width="23" height="23"/>
+    <text x="70" y="468" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Typed config UI via /data/options.json</text>
+    <text x="70" y="489" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">EN / FR translations · Non-root defaults</text>
+    <text x="70" y="508" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="600">repository.yaml → 1-Click Store</text>
+
+    <!-- Reassurance Pill at Bottom of Zone 1 -->
+    <g class="chip">
+      <rect x="38" y="556" width="288" height="30" rx="15" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <text x="182" y="575" text-anchor="middle" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700">✓ Zero impact on Home Assistant Core</text>
     </g>
 
-    <!-- Row 1 -->
-    <text x="84" y="33" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="700">HA Drift Sentinel</text>
-    <rect x="576" y="14" width="128" height="26" rx="8" fill="#2e1d06" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="640" y="31" fill="#fcd34d" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2" font-weight="700" text-anchor="middle">Metrics :9418</text>
-
-    <!-- Row 2 -->
-    <text x="84" y="55" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12">Sovereign anti-drift guard for Home Assistant, Zigbee2MQTT &amp; Matter devices</text>
-
-    <!-- Row 3 -->
-    <rect x="84" y="68" width="114" height="20" rx="6" fill="#2e1d06" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="0.9"/>
-    <text x="141" y="81.5" fill="#fcd34d" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">GOLDEN STATE</text>
-    <rect x="206" y="68" width="104" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="258" y="81.5" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">PROMETHEUS</text>
-    <rect x="318" y="68" width="118" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="377" y="81.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">ZIGBEE · MATTER</text>
-  </g>
-
-  <!-- CARD 4: Matter Echo Delta Exporter -->
-  <g transform="translate(442, 451)" filter="url(#cardShadow)">
-    <rect x="0" y="0" width="722" height="100" rx="14" fill="url(#addonCard)" stroke="#1e293b" stroke-width="1.2"/>
-    <rect x="0" y="16" width="4" height="68" rx="2" fill="#c084fc"/>
-
-    <!-- Kernel BPF pulse wave icon squircle -->
-    <g transform="translate(20, 26)">
-      <rect width="48" height="48" rx="12" fill="#27103a" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1.1"/>
-      <polyline points="10,27 16,27 19.5,16 24.5,33 28.5,22 32,27 38,27" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="19.5" cy="16" r="2" fill="#e9d5ff"/>
-      <circle cx="24.5" cy="33" r="2" fill="#e9d5ff"/>
+    <!-- ==================== ZONE 2: PACKAGED ADD-ONS (RIGHT) ==================== -->
+    <!-- Drawn BEFORE arrows so branch arrowheads sit cleanly on top pointing right into each card -->
+    <rect x="466" y="106" width="710" height="492" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <g class="chip">
+      <rect x="480" y="95" width="292" height="22" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="626" y="110" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4">2. PACKAGED ADD-ONS (4 LOCAL SERVICES)</text>
     </g>
 
-    <!-- Row 1 -->
-    <text x="84" y="33" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="700">Matter Echo Delta Exporter</text>
-    <rect x="576" y="14" width="128" height="26" rx="8" fill="#27103a" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1"/>
-    <text x="640" y="31" fill="#e9d5ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2" font-weight="700" text-anchor="middle">Ingress :9124</text>
+    <!-- ==================== ARCHITECTURAL CONNECTORS (BUS) ==================== -->
+    <line x1="326" y1="354" x2="360" y2="354" stroke="#64748B" stroke-width="2"/>
+    <circle cx="326" cy="354" r="3.5" fill="#0284C7"/>
+    <circle cx="360" cy="354" r="3" fill="#64748B"/>
+    <line x1="360" y1="186" x2="360" y2="524" stroke="#94A3B8" stroke-width="2"/>
 
-    <!-- Row 2 -->
-    <text x="84" y="55" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12">Passive kernel BPF probe on encrypted Matter UDP/5540 &amp; mDNS (0 keys)</text>
+    <!-- Branch 1 -> Thread2MQTT (cy=178) -->
+    <path d="M 360 186 Q 360 178 368 178 L 474 178" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+    <g class="chip">
+      <rect x="372" y="166" width="78" height="24" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+      <text x="411" y="181.5" text-anchor="middle" fill="#0F766E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">UI :8099</text>
+    </g>
 
-    <!-- Row 3 -->
-    <rect x="84" y="68" width="134" height="20" rx="6" fill="#27103a" stroke="#c084fc" stroke-opacity="0.4" stroke-width="0.9"/>
-    <text x="151" y="81.5" fill="#e9d5ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">RUST · LINUX BPF</text>
-    <rect x="226" y="68" width="124" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="288" y="81.5" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">CAP_NET_RAW DROP</text>
-    <rect x="358" y="68" width="76" height="20" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
-    <text x="396" y="81.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.8" font-weight="600" text-anchor="middle">574 KB</text>
+    <!-- Branch 2 -> Dreame A2 (cy=296) -->
+    <path d="M 360 296 L 474 296" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <g class="chip">
+      <rect x="372" y="284" width="78" height="24" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+      <text x="411" y="299.5" text-anchor="middle" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">UI :8000</text>
+    </g>
+
+    <!-- Branch 3 -> HA Drift Sentinel (cy=414) -->
+    <path d="M 360 414 L 474 414" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+    <g class="chip">
+      <rect x="372" y="402" width="78" height="24" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+      <text x="411" y="417.5" text-anchor="middle" fill="#B45309" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">API :9418</text>
+    </g>
+
+    <!-- Branch 4 -> Matter Echo Delta (cy=532) -->
+    <path d="M 360 524 Q 360 532 368 532 L 474 532" fill="none" stroke="#4338CA" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+    <g class="chip">
+      <rect x="372" y="520" width="78" height="24" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>
+      <text x="411" y="535.5" text-anchor="middle" fill="#3730A3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">BPF :9124</text>
+    </g>
+
+    <!-- ========== CARD 1: Thread2MQTT (y=126..230, cy=178) ========== -->
+    <g filter="url(#cardShadow)">
+      <rect x="480" y="126" width="682" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="480" y="126" width="5" height="104" rx="2.5" fill="#0D9488"/>
+    </g>
+    <rect x="496" y="139" width="96" height="78" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <use href="#logo-thread2mqtt" x="510" y="144" width="68" height="68"/>
+
+    <text x="606" y="153" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700">Thread2MQTT</text>
+    <g class="chip">
+      <rect x="960" y="136" width="188" height="22" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+      <text x="1054" y="150.5" text-anchor="middle" fill="#0F766E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600">ravindrajob/thread2mqtt</text>
+    </g>
+
+    <text x="606" y="176" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6">Thread &amp; Matter mesh debugger, live topology map, 2.4 GHz RF spectrum &amp; MQTT.</text>
+
+    <g class="chip">
+      <rect x="606" y="193" width="146" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <use href="#logo-rust" x="612" y="198" width="13" height="13"/>
+      <text x="630" y="208.2" fill="#1E293B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Rust std · &lt; 1 MB</text>
+    </g>
+    <g class="chip">
+      <rect x="760" y="193" width="134" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="770" y="208.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">OTBR + Matter WS</text>
+    </g>
+    <g class="chip">
+      <rect x="902" y="193" width="114" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="912" y="208.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">MQTT Discovery</text>
+    </g>
+    <g class="chip">
+      <rect x="1024" y="193" width="124" height="23" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <text x="1034" y="208.2" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">read_only mode</text>
+    </g>
+
+    <!-- ========== CARD 2: Dreame A2 3D Cockpit (y=244..348, cy=296) ========== -->
+    <g filter="url(#cardShadow)">
+      <rect x="480" y="244" width="682" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="480" y="244" width="5" height="104" rx="2.5" fill="#16A34A"/>
+    </g>
+    <rect x="496" y="257" width="96" height="78" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAACBCAMAAACclCSaAAADAFBMVEVcZ2ZYYWiUZGtdZ2ZbZ2wgKCdcj6cRLF2WnKOolJfhlZgjNBhooKGdoqUfLhgvWF94eatUnsGotcciZqNjO0RLUzd2e4NiIiR4fYhwfJJ9gouNLC+3zOfIWmIXIi8nJ048ch03W1M8SkU9pr0A//9VFWpCUDV8gYqHmXK1wbyZzMzFeIT//wDCyM8AAP8zZjM/WTc9UUBVKipCTTxBTDJ/f/9VqlWFjJOzvcP/AAD/AP/SgH4AAAAmKCsqRxYyNTdLdy3Gyc8HCApWhDaxtLsUFhilqa9HSE0xVRlSVVhmaG7R1NqFh464u8NxdHo4VyN5fINZXGNEairl6O/Y2+MjOxM5PUE8ZiM4ZRuQlJo0Ryu8wckdISQcNwscHSFdYWd9gYiXm6NnlEfd4eg7QkYYJxHy9PqdoadjikhciEFUVVR/f39IaIi2Njy2RUzFRk02OzsAfwBhjD1aeEj///9CWTK5PEMlHSIzaIo1RjE2SiwAVQA1RS02Ry6oZ240SClBbB0tPCk1ZHRMc5fYh40lOhdIVUd/fwAjGhw0SStTaEtrREkdQQo9ciNISk2qqqrHUlomOBpMVFNmZmh1pFNDVTlKU1ZZWW5ekUEPGBMXJxIZKhAA/wA6VDJCS0tVVQBLVVBOZUWaZm6WeoLCOkQkOxktPCU0N0o5SDc0R0c6WYcyc6o4h5dJKS9EW4aEi5OMk5mNpsi4VVqyWWaqm6PLZWsAAH8Af38lNRspOx0tRRw9SE09TEYwSXI9UDo8UTc3U3Uvc4pPNThHWUNSW2JcY21HdaNdkT1meVdudXx7k2wGCRQAPAAVaZslNxo/P386UTY7VDVASTxES09GVD1DWDlMXUlUWmNRZ0tcY2pcYmtLtMJqVFd1hHFuhbBhkT+FmXOap5WseoXMdnrll5rqm6MAAC0UIxQZKw8OJSUcODgNRY0TVZc7CgsgKRo7OwA2OkU8R0YyaaY/f383iqpGTEZES1RAVDxYXWdVVapKYTpPZ01XY2lCcB5EjJlnaVzDj8UHAAABAHRSTlNiJf+f3CH2/53x/6EMDWf/C//o//8gnf9u3Jn////jBv8aaP8BBJZX//8F/wHKAQVYlgZ32QIDbX0BAf8A//7//v7//v7//v7+/v7+/v7+/v7+/v7+/f/+/v79/v/+//7+/v7+//7//v7+BQL/////CQL+/QH9////LLEDUW3/z/8y////zVAC/5Hz//3+DgP/kzIF/86MD/8PTqwB1EsDbcv///+1UBAXEP//////y9T//////wICMkfNKpH/PGv////SbIr///uN/ycE/3EEiqr/MU20sZWzTqf//////v7//////wUTkA0J/////wQuVP8E/2quaLAD1JkV////FxEVzwAAIhxJREFUeNrdnAdgW9W5x7MIe3eP173bt/e70r2ypLsk3StdzXu1ZTmW7BCcGCfYZBAggSQEmhAIe5VRoFBGKaNQShkFWmhL6eIBbaF7793X933fOedKsh1iEmfQEw9ZAef+9P/2OVdzpP1mHSVJc19nJRe86qHt8NPwCbv/G+fsL2jAMue1cTeOKzl/zg8k6VfDfzNw0sjrCK1WqyWT8aQ15yxJ+sPQ3wbc8PaP1kk1RpdM1qynvwTP/+FvAO4o6TW9bEkLPubj1R02/LKDO2H4qMPOGe7yuPmuYGNwScuyktaCB0dA1eGXE9zwe32os0/gcAtdAOuCs3CZlrXgoa3w1yMvF7iz8cvhX3/Nf8yZy/gI7uBBQEsiHhOuFq8hnWla5tNbMd68HODQxI76zw/096fTmVDkoNfgRR9+wgnSzTVSTrABnBtHNlzV319+wa7g7U24oeEhRHvXMf2L0v2xWAhWDPjwEt572M2aCT6W9OlAtppbY3hV01zw4LWA9/H9E+6OobPZg4eOSS/qjxUTEVqJRCgT+sBBf5akmw0jVUWSJOBZSTJJCyHNKlsLvgqZb+iO/RAOs/EBW+f+/KuD/YtioURExUVwiWIo1h866LCFWjUFfKaZqlrobqbFVANOkK6aSqWqC877BPymof1PubPmvCpZcyP96RgnIzaGlwjFMiHVNIDNoKUxJL6sWpLRpVIG4r19aP+CO+u8qmXFExkIIQzsY3UX/jDABMkXiqlJQwMyWW5qTS3VjcelI/r5l0JQ+vj+Azf8lvmGYUbSmSJiHXzwwc/Pu/JDlLIFHxKCeUbihqYFAqVSQM7lDGGYGFBIOFI1Zfz2S8zM9wu44cOlI4x6Jl1EsudXr771g7BuvW018Llx1+2yz1AoEdeigUAlGi3JsqyZvnpVwUZW+9tP7CfKYV/284NjaTTIj827HcGOp7VkyW3PAx6swY4LJkIJS45GgS5aAfV8vF44Q/vNHcP7ARygffagUDpEBvm+0164/Y1LCG05flty2+rnqc+pD4ogo0ZCETPaR3honFo1ieGk2s0Gy7h0Jpa5Z+Hg5f3soxEIhXDxrvnMvNUvnPadQ25fctxVALf8OIbHvU/gwUqoBuDhqgQAz7CSZsroEU7Tfruv4YZAtq/WY6iaGjfpojZtWv2+Qw75n1uXLGGWCZ+3Crz6YL0+yBgTbrOvr0J8JB/gdQnXbGpG6hPS8D6EQ2d7ENEG1Xo8BZYElyXLgcCn58075JDT3khguADPj51sIWAkHmDi9QEexhbLTHGT1DDTp7bOQLo9BgfV1qU3Q3RX1XrNgNdaa8qIBmvFjZtWH/IdwFt+FZjn8uOWL1+yZPU81qpCeOGAEdWMMro+zseWQTVaKjV338EB2gGvLWYSqjrI0HICDenOCGxafdp3TvvgckBja8mSK+cJOlrAp8YrXXjIl2tqVZOqzlT16/sKDpzts6+KUM6upQANRfPRGN+KVyDercf5fMuXXBmvddFBEHWtPiJjK1oCwBxqR6nhPOnz+wLu40dJ0uX1DMYR9LWOPbIF9Qd8rIgi3rdPW3Kcv4CuwwatQS0Zl/t6FugXkCEuIdzvpV/tAziwyF98NIRorqnlMIj0ilaihca5YtOVp337heUdug/F6yobpcRpzJCs9rKhcUKkNPYVHGU2FeMIoDWbuVwvWc+CiwXf+/bt3C6XL78yrrIZWM3iayoc5D1ojKqpp/e+WR5G4R/jiNUTQ3aEh6Hl24eAbV511fLjl2z6mEpoScFmBabAyRxugfTxvQuHMZJZZNxo7hyN4d0474VDbge4449/9Y1uDxrktlxgR8qlfr7zLD5nVi1Sel0ELVI1mzMBE3ivvu2025cff/zrf6L53maSyyVNTQ5Eu+FkgjNYotuLcLiTMYgWqbrGzNFo3Tjvtg8uef2rb5znsyFcMm6lDK2ZK/XAyfsADv6hLx0Uwr4mEoeXG6JhaeZw0U/PW/L6n3yaxOImSaM9SGhYcHVMU1QqaJaH7zU4kO1plWSLuJpcqlReAloF0sIz84jN6kKr13EgS3S+ZZYCDA5boBmUKLMCB//K1o+GsCBRQ3VNjs6cTUY01G6F8aFeNFVNpqiKBJZKBy7gw31VOmdvwIFsj0KPiY10Rs0FKtHSjtnkniUIo7JZ67Bh9wMWYBActkqBrhIFsjj0BQD30N6Ag9Zm7s3FBI4JQuljcqBCZQcoUxaByXI0qvm+hjNnGhupNOzCBnwSXI6anlRq/l6AA69+VC1GgC2USSfuLVUCgZnCsf8g0Bew4j5akqElVBNqyCb2pfAhT4YzCG5PB5S/P1wa+iiOWZGtP3NTqbKCQc1ctj7Ibl2yoUVGEokkdkn+C9QJlwKuaqSu3WmNMmd3I8kcNYETkkQoE+t/7sAKJ5N3uth/A7KZcbEbxyySRuxxRMO4BPHD0Dp1SoCFS4LbvlPp5uyeSY68KhKp49AjFAr133L9gaVA96XvDA1low1ito/KLRKWi6myUqlgg2NgkSrqlEoHrnr4HoU7TFp/cyQyyNlib7j+xBJrmOnyd45W6quYccviG3JgkRwtoaagBqhgY+Rj8a41GvCzeHXuHoSD3zynzkb/yBbKvHbxYiacVTO0mVgkehuzSGSj0XOiWCwmIgYEpQoJR/bIuSbD7bwX32U4iMMHqZyNBv3HXH9qtUmXnTNq8R2rx5+MYpD0Dy7g3JLQ4FWKmH3Q6iEbV417XBQ/WETBaFndeaLbVbizIUpGImwMjnDFTPL6xaec0mRX3lxgmcYkqFwu5z+UK31RA2UTJllnsqEFFC0c5+HEMsDA4AeSjeCiuAmkGZDEq/OXDu0JuOE7hqWvuxF/CxE3SEM3Xb8Y6E5plsjpNPAmTc7JUwmxOe/rk614UhzKoBgp2ELxUpRNS6IsPAYwI1SYdDSklYkNE92eynPvgtd6sLN/kQgV770ptXjx4hPvB/WISbNcC2coWtMnYxkZ0CD+4wCI7+zXVbGJBcuVox0j7OOhB0cSUW6XoBzbiNw4ft/QrMONDK1f+2i9e3eUXvV7r19cBbpT7v/IKc0cjk/kKrHxhcNLjanWbZEcDS2bNiEHZREX0RxZCSObphYI8OEXZQKszDTDs784Pi5JS2cPbunpf5DusaCOGOyBS4Tq9y6mdeKJH/m/U3Iy0MhdbESWyx0Il611jizwQIKqUZiMJEzGxrcJeF1tWEktyiezuSaDg+Vlg569Ck9wLJ0dODCEX5x30OAkNto5vCWVIrpTBR4bf7MBfw6u6lP3Hvh3fTmLz+54IOGb/rSg+tZ4VotSIqgwONliI0z6SdBpRrZcDnqAN37d7Cg3JK1fb8SnsDG6RDJ1E1fvfsDjr7IGBirnTvnIr0888sADcyY/vhbHrO12OxvWARFV86evmOR4cQkuGsdszn5En2NwwXI2GNQ9b2LtWafvNtw53/3aho0bn3U52yQ4wvtUipnmifcvXLjglCasI4888iMLjz76hh8deOBNNRe5UDU8LTTYIxuwxWKJeFTMuWiuyStnzdRyaJdRLDZTVbbhY8jBYLYcxOX9TpKu2w24f18qfcL4Y6vVqnG2yDSrWBxc/CkwTKQ78f5fLzz6f2G97W2/PvbHP/rRsc8lIq6wSGDjshWLHTRYoVqU2x9GEFm0BblmM0qVZQ53+dhOluYBVpbggvbEF9b89+4oN2ejPdpofXNwimq4QiABw6sD3qmnnkryPX7s4zc8/viPj/3xLxfe8oaiWnfZzBXnCIOcrQctFsvE3CgTDuNljksHURbHRDx4ivDrBf1lg/NtgNBy2dKXDjcytP1PE05Labcf+9bgdGgR6MmMuEuXmwC8EwHv1IcfvuGGG375yxsePvqW4hsyxcG6OC8a9+N/LxnRZdwA+hwJmOt0vAyOdkI0tHbw5DEvG+xeazZ8+KUrN7JdWnVJyxltNZTW4LRsce2vlmU8aVnkRcXELadiZAH5Hn544dHHFDOZWEit112XowmLTExBIzzIdQGK/HJOdOsgHrog9AmQQnOszpEnsYF+a1ZuGB+5TrpsRnBvB6VfKc39py9c0mq0lGXLFFec2erxNDcqG9+yHjE0yxK+l6g/99zC+i2Yv4hAsOEWXL3L23y9xMIfVLlSYeNlHH9SGwHlKM2dcppAIzgeULqcL3jJJ8elnw3vHO5iSfrhm/7t7x5oKeBsihJWvnmwqJS5i+HXRESumH99918NK2qYbqdkgRq4yI8+JXzduuJ/hy2T6YGLxdRcieU0bA+4aWJfXoLqrQMnQy7ogssKIe2VM1Ju7qVfeGDOxtFGWFGWwZ+N3+piSwjERK3SJ1PJ0AdpjK480vW3QBFRBwUcr5FZIJmKxuHSao75WgWhKKQgXEXu6RNBNuIpl7OoYJlkhGdsb+X4yIvA3TEkDR1w7dz5o86o0lgWBtGWhcOKG1G5U/XgmVjhPqkZ0WjcchOdvCcewSvis7Fqq+izZaYsZOuPudT3BaAWkVl7H0Cr7GULcrLyQBkVLFNODyKh531xJ8qdd89oK9wAawTdlDCo1xL2VEwUO3xF1WVFRV+fGYtPk/662fiL06Nav78YXX86VlRVKyCiPo8plV64LJKUO+YIdSbldOaFnj3xC2lozvQThK2Xnr3+a6Oj6GcAB3hI+Nh7RIlLYYK+IVzaZK1yKuQy4RLTsLnTmGSml43R4dFn1Y3XDD5RaDK4KLqcLNqngQEwRcQqM6kmhRXEmxgZnhbuH6R7jK+1FIghitIAg0S7LJysfIt1pT0LKNXQIhdeUsNVrTg5WQ8csIHDoXKiARDxn5Ol0/SFvgFaOpYANDzPpjHhZD5xp/0HgTYAEjHFOvlABBcbPnU96N23dAocHbO9x1BajTBp1mg0lpFpnqxMRWNrMLRoEbzerukWI92RhrOxaMLPHnZ046KlO6s/QyfWIdWzo3qsZeIbCnxIjwaKspWZapwmO0U4ePZ3U3zu/fD54EqrhX7mKI02wjFKxYoUp2WDaBiCJF2L94bRhGDjcGpvKCHn6lmoYSgyGK+JQ5ZGN1u0xOFK0QEQDUNIOSgKMIGZtTv2aU+s7IEbuu6H0j2XX7Og1QJrdPAPMAEn8rUeswZjIXZgfspCkmIosQM4ZKt3sRFar2hsgUXGO+dHq0gn9mij/sbRALJRt0OKlScVKUFbANrn9ir31q88sHH0kRY6W0Fhq3AypgFFaT1r1USBNK18RQqjk+l4PKnzBMlkm6oarkxIFfdJABgesgS345sqla5dMdSN1SbZnvqr3BGNwa3qgVt/hdNqY9Cn4K+0KVbSB3wxzJqbxrJd8E0H2Yvnw9V50dbRbTLZojRaJN5FkOos0wiw7edSpXuHr8zwuD62kKxMz9k6+1m314hUMHKOdPm1F2xsOQ2Foke4pYTzEC7hUcOBaFkIh8e0uOpijiU8vBkglJkWr0tAgpvKNo1sGCPR2RgV25qDJeOJoxUrundqZY98jrlXdpJNknw6MTpf8APKyKo/nfvHBmhVKABcQXEcp+BQemO6KQo4gOpamXSMFbexuJwzE+kdmGixG443ElPYFrEF3ylGJvlZ5s6ZWAPgSqXoCt6Ss5UzKJxke9h0GzW0O/4Gz4wj3MXD0nVvvQIbUUpsDlUkBUV3lFYrHHYKlMaXKU9C6LKMVCiNJVJa1ehVTIKA05inkA/ZRHO7I7ZFvkWys8wcjmZLKXkFlJZn8KGKgPPKHE7vaMYCCTyhl/ErwGUvIOX+64TfjbbbClpkodDCkguSXENhioVZgaKMejjDgj+hRRDn4nwXLqCpQBfaQYRJdLMleCzpn4S2KFNkFilu+wC4Z17x6VfQiAtSwArszDt0eLKNnK4sEjaYIMPRdaLVQTV4cJd0GcD9+TrpCiiPyfx0KEmguwlva4CjcZs8maqvR5ps+Chr9XTayhmaaCTdTGgHAZQJ16Mblle9aCAbxchqJ5IYz2y6cROpB2xnMN2iAX/ikMOZHmaDLLdLYkI4/Azaju1gIP0eFs6XbnzgClZEshLZaWEU2UYVcwOfKeDftSzcXEmZKUOTU3IFHzeZdmYmNH2GKHbftUM3tPjCLSI6sG4IJHWG5sMB0yY275QpeXfZJN9r0CheUgaHhGCTMeKHjRqS45XLAxch3AnrN462FSWP4QNcDDI32mJr2TLOitIhXY2OqFqWCZL1VdBCU3geWw64me4ZQXdmF2yqYOu2yf46XLxsJDGOAJiAY3cN4El2KEUCgRV93WzYo8Knly13UkEny9k2GqZjo2wD32ctz3mjLRCH5ewGShWGYrIFxgh2WfiLwhuD0UHDqLINXmCK0nTcwIK2OWUGwhmLiclsIpYAWowdgq1AY2106cbviGAWCThnsOkzb8uRrYl9AdRdvYUJBsuyjr5n22cC25Y7WSf+lUdAr3yBSsnwsm0tlE5BuMY2sEhmmLBGI3HNZFsXNSNH9TrbX6z17wBuknDIJmQLsXOU0RLWj3LTwH3SLtnQIqNn0OSSTdYFGywPm4KuDodCCHBRvHTAKqFdGLhGkj5HcM++G80Ps5uOGQ7t0oG0DSI2QD3sCFC8k0cjCctAMlhxswlwFo5qZC3W39tFs2/TGmU/kaUjJjvuFK0YbpLwNIPd/SfQtEBfdMUZUb4hQick2MhL9rxsV83FkjbETRsjZB5VC2bXfP8Cf7R3hd9rh0W1FcbQuQwKyr/whABu90gkEkoaNZpexeOpAJ2gABtx05meNpozhoqR6YwS7NHVaHMK2ZpqEowBY1SO3fZoCLTOIcQozbxkPsvz5CzRcaP08xwGErBJwMw+8Y7uMXJYIDUwVVMLtw30a7AkVyiEW9SFRxKhWBz8n8ElsUWGml2DwJfmnaaYEuCUslc4ygJ4e3HEkmkeGaBTF24crNGq4b0eOdmo8qqkc6IG71YqlSoskHhA5oG32SzDUfjPdlWWGCLL2Ysu7BnKzsfsBlefJyzkAZMsUPg/GfNewaFg802E63cNvgEVN3GLqhmoWLFFi/yGjLUx/ZnYVKPsT8fAaytwwfwkQymQVKkYgTBlVVPNABugdU7oUSDhbFy1zpTS5vm7AwYf6y5aKUkndcP9qZHPO3nwNyoqGwqbl5xcwGpF0XXKDTixjNAlqim2B5U0LUOWtUo0oMVDHTzWunQbpRqhFreoJjW0RXZIQ46CbqmIuEsVj1Xi3oCs9aBV6Ii+7MeRbE90ZBlbx8SW17Eayx46PmV3Y1U7DBkun1cKrNJiHkchpuDo8FyLnPGx9yTQttIhy8StjBrWS5DwMIs3k714go0KLxypqPFqriJuySE6CBKaahl+B2DJJXFega9KicfIJh/BDpBCus6LfvQzm+AgRGJrt2XtNFs34wrSNKCp4V6mFL6BD4C14PDyklKBaMXclEXbokBX4rcQGclEB69Ht0E3CRYXFberiP17+N/qcb+vwb6t4gcQAUfnh9hk2cPUZtvBTnGMuRpDiI6BEmxyy129BsnhRi5R2ix3A8cydLRCmNfMfjcOcjqWmDWmVZMnvKRlaHjcpGnImhti9WK6H+GwpoSKsarJFXG6qdR1ShH8qFYHi8TwT013INDXC4dzPD+QQICEooTFDp0PEqAcobSGrAMXHbGjbeMN+W80eDr4RkOBmiTMoMJizsCyn2fFOF0GcgLHo5s3DLmUG1Rdd7CIKUCtY/eCJ+0q0a7QUOqCg+s2VRPgqnwQJAf6euEqJV5syYQmhghokGWmnu3kbTLMYPZqiJBLT5oe7oJgHhDObyh5zkOOd7KOD/I0RaenHcMKxUSpBS97snP+B68u5aou3p6II53OnWFi775nSgD1sEEOxydBWsA/vMbROtUWoUHE5/2NcDkQzsHH6GwXQTly0g6UW3rYhiAEy3DjfEX5TIEbokMBpRHW4RO9EPCdMcNMxMSoOGQZln/eAmI5tMw5062DKcoczb/rlN141QUXqBj1OJFZJFuUG2WvbE0mm9eZkwi7JCdDtnJ2YN0T35vO2bp2ee6Dl6Sw+XxeRiJLAScoyjaA+waDLTgO0BmqT9cfMavJzhtgWIiHNz+XOoF8h0ftNdcVqqW0QNPqcTiac8kcLduZIZdFSaLzERCqduEMThCtnYD/h1tleLNS4KYJIZSbJGrnOJ6hucLxYun+etX04fA6DTobKSqmHS8j6Zop39tKphHtRhOtDSZtn4wXWmXkIoPEv1r3xJ0vdnyIw41I28fXeLqOginnk5PhuCvMlCRU+Oootgflsu94mXQMjKsbTsP2dae3FKQs1zQYWi4A7TyWksIiKUZS/IdaizjO5FrpNov8+Ch4JsiWPWLnb/4ipl9bV45Bc65TFcYmJ58JcwUVGkE4BXgJvTHNiHTo0sUk4rG7b1L8buIXW6WAVq3GrZQIJBoFE5G7Sx3ZZAwkUHtgZGTL1h0HCVknMLDlgBfxtakb/kNfgxKN2p7zw5vDjTeHxVIwvTt6HkvvIJhm3d/HhkoyAXjsDTBmAidD/LcgkVTJImUtR2zRHjSEK9MQwaak5tg2pWqoRRyI/zhhoPr4czO/Cf70IUlaOTFmBwvKZtRrG0pHGQ5LZ6Wg5x3MmTrSWWwuyzYKAQ/vADap1cy9KF0TK0kzaWBnivtTzQ5aqcLZaF8xy5oY9DBmjqzY0lG3bHDNlvGZnpzxH52Oh5YNz84XMMVtaxSoF8L5rE5BBapreBgsA52hsrkJ7WZA92nRO9AYU+697dYMJzBYR1pQkgBaIEcJsa8rYZBFQhzBaEE8js28jNBIyHLQW3foBTNSbfK2MYg3tP7cS+6285tpvrCZoiUVmEo77+hO26GoBan62VA/o6Odw37Aozv4p7+TU85pKdPibCY0bmiRXWhsPwBnPyz424yIDSB1CAXM2yBGDkxcA9f5s6XSS4ejd58anrt2DNQrKJS/wygdS37QIUARoyMfijfYfRKhP6bWUpo2DR0qlozzUTnd1WdgICFn65tskRgicTRH1X6QNTSABb6G0QTCyKH//JLOGE7efMT4+smv4OsEqjUaYsuH1dG4hYCmGZQ9o2lGfDgaCEVcK+V7nUz3X4Je+IYueBsqg8MtNxkPXJR4bqtE/WaBlSM4nrNFR6OLMJLH0OKtgjBy2e7AsXXpA7YHvxtlayhiuocnGgptjCt61vOOhJyX6Pc3fUI4XqbNDOxhquy+zBo/65Xk4RQsErcYNFZTk7NVOBuQ8RrLtimxQWWsYLqG7KQH80E7e/Xal3xgeTq4ofdLP3zqEvxHHKwqC9Sch6kvgq42j3HMCZYh2mm1UL8Y5UFPiofyRNZj72qVjItbo00a3+FGaSXqOxsvqUk23JTiI2MaHdtojqwfxSplwwG7cMp8zg5vHH7LFz34xZAH/HyHEkLo1IHP0fEIbrOpxUNcObzt3SU2/y2tLNYUcas0MZAESj11JEPDyQ/uktpjLJBA6s47dh5NxDnTploL0JYunSU4UO9iSVpvjMG/pPBjKPw4SiEPzzh5PI2UzcIrTngh7L7rrhCpF45u/DartL3d09sINlDN48NwqkcgpTrUi9J+W3ndOkhsJ500a8qRehdLQ5efOzZG0xWaqxTCNMcM49YCnUYC2/Q0VC8WSqi+VXbejYyGuNjPUoUs0PrIHME6VwhvGxtw2FxVp0AC9qjYGEYgC3jli87aFYvc6cE2yHtn/eYrngMFdb4NgTNPiLQT5Og0vx7LQmjRclpSFS5n9ShHZKgZzh+jXebIJluA9iSmNifoUIRkdTHmAkCjHQ1v3YU/2CWLnMGpPUoMX3Z0mmNyx8vDvwtxBV9cxaZDZB4UJobF3sNE3HxKnWiVdvEQZ2AgGu2ekPCSxMt6WZbPaMpPu4c2zrOwHgLLOHTVbt27uLOTsuR7Xx6DOJIvYLmJTSwol8e9klbLsc+Eq/JoPiU3DRqKsP0MSuYlqod/OgBoAzJ9ZV9KAwN4t4DHzjY5VDail2EcQV+jXRsIMXhu8qQ9CAc1J3yuPBdtJZ9v834IGvU8HnWA1xfnNBhagK/r7U7Ye54QVpSYfprFMwg4NaYXwsvKWTFByAMOxF90MXzVRltszyb4/Rm/7dzu3O4yBHxPbfBApYIInQoWYw1o0PN5Kow8unIcbAFIqUQCkU74IDsAH+Wsxw8zwXcPggaKg9EYVMOGyilAmGTHlmwd0szEXbt/A/vMTqfjC7j1XNsr63ma+4lGHX0RHFDno3uI6ZwHkaJ4bBCeyAYHytlg1zgEgxHWi3aeDYzxWAjGqEK4BS6t6145u+5OaScjhNmDA7yfwX97LqY9naYQeMCojd8ajgKpQbdHaYpD57LKgEUPQM0gO6cFQo3ROBVjBqRn+DWQTcCqdRysoV5YuIKdQ/S3r77wlXOliy/bW8rxfm/75R5cZR7hCufj8SkcTjsK5IhRqgOhJ0EDpT0XD20OSkIdoaBpsZ0xaqpZks5THYdb8Xq+RUYJ/UaYbMCjuwOWStLehBP9Hl5ZmJ90KGCxib0efAf5HGpXWNeCVmeTG6FTgh+xv3QU7DcUTCfYJULxGuS/RYfCDkzy0LW7FyF3/S4syHvXPnUFFOyoXuN8BGyzGSdOBvMY8eiaUU8F5HJYp4vFNl26Day0/w7fcP+IqAo4x6BmIxi8epyF530BR+p996kvezr2rm/e/JnGNrYxWyjoUHBCwANHbIAvkumiP4VROrA+TI86brfDD+2w2M1FZ2tDUiGjdoJ3HzFL9rjLt3VS1TIBHQPbrgzzNpb2+PI6U4oNc3EDE8WBp1FSR2wZ0aGdzh4SCO1gqP3jEUOzy7ZLN+TCNXz+N//qOeQ9YQovBaUVzpN94iwiz/a/8IBtoQX8YJOAFsQ47+A4pkAHsZw27f1B4ergkHXLBbPnbLt1tzGW1KuucIJ6fnOB5/R2XmxV5sVYAlyyrTTofCM6aR6zPkQSqk/BZnmpChaOSXvtrKPt+q3UgPeO9Ws8Gx1rM7gZ5jw8HoCXS5tCjbDToAZeoVSGJ1PbbQogJBv+wWkvJnR73dWrXimNSNL+AseqlldOQCUPhtVutNkpTez3oIcgu8yLw2NYVWGqaAsnozKcnA5Lm0vWHiDtmbU776oBeCeMr/Fwd0/xt00KqB7r+ZTzFRb38QulbIweBTBJ8FCnDSkAgv+aibXSbIb/2YKjaxr+5JeDECbCPBAWCuyIFQLnRcwUG9BtCv+Y1toACHk+e/eWD89yhJw9OHZh4/d5DqdoUHZoIBy0DGGqzsLohYSFdWi4Dc6n5CEW2cHsoT+Q9uTa/XePOh3a2fEvYvmkb2anx/A0KtUm0DxA/dluFLATZOpBAG2weSSw3SmNLN2/4Zh8/+jgnBNPIil5qjkd9L0CFtd0wLjdbgFoqw0RM0/bNt66J0akPbxm5+3olg5L1963xoP6/0wKHVg54tCsQfmdjvCgqFhz5oNnYvuwZpW059dsvZEghJahlRMTtLN2Zh5TG0sIBX7OkWTEA/12OWiv23LXm/ZAzt5jcHzc8eGJNR712tTuYFRxMM1BbUmdgR4s21lvfETagyFyj8Dh7fVwxWetXLVmHTsxjmGjAH+g59bJJe27rz507Z0f/u7eUG224fx1ztqJMW/M9m8awqGQfbe34a7t0l5dsw83RMOPP2+9/F9WvfOdq665ZuWGVStXXrNy7Vn03gInLT1p78H9P5NCzea6CzqFAAAAAElFTkSuQmCC" x="502" y="271" width="84" height="50" preserveAspectRatio="xMidYMid meet"/>
+
+    <text x="606" y="271" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700">Dreame A2 3D Cockpit</text>
+    <g class="chip">
+      <rect x="974" y="254" width="174" height="22" rx="6" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+      <text x="1061" y="268.5" text-anchor="middle" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600">ravindrajob/dreameA2</text>
+    </g>
+
+    <text x="606" y="294" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6">Offline Three.js .pcd 3D LiDAR viewer &amp; fail-closed rain-guard telemetry bridge.</text>
+
+    <g class="chip">
+      <rect x="606" y="311" width="152" height="23" rx="6" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1"/>
+      <use href="#logo-ha" x="612" y="316" width="13" height="13"/>
+      <text x="630" y="326.2" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">SUPERVISOR_TOKEN</text>
+    </g>
+    <g class="chip">
+      <rect x="766" y="311" width="132" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="776" y="326.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Three.js .pcd 3D</text>
+    </g>
+    <g class="chip">
+      <rect x="906" y="311" width="74" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="916" y="326.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">FastAPI</text>
+    </g>
+    <g class="chip">
+      <rect x="988" y="311" width="160" height="23" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <text x="998" y="326.2" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">100% Offline · Demo</text>
+    </g>
+
+    <!-- ========== CARD 3: HA Drift Sentinel (y=362..466, cy=414) ========== -->
+    <g filter="url(#cardShadow)">
+      <rect x="480" y="362" width="682" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="480" y="362" width="5" height="104" rx="2.5" fill="#D97706"/>
+    </g>
+    <rect x="496" y="375" width="96" height="78" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <use href="#logo-ha" x="508" y="383" width="28" height="28"/>
+    <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAMAAAArteDzAAABgFBMVEX8vTUAAAABAQD+xjjapS4AAADGlSq2iSfiqy+ZcyBXQRIiGQeIZhxINg8yJgoAAAB1WBn8/Pn+0zykeyMYEgWRVxxLRxf+6a48KxI2NhVlTBVSOBl5eR22bST9x0r/45X+8thXVxx2WR1LKxWoehYsFgB2Ox12TBlmZhmXch++kSnUfyr/0Uv/12v97ciTbyD73JxtSCTTmh/8zWb/4EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB5Fw1IAAAAgHRSTlP+APz+/rr+/v3+///////E///+//8ICv8NDP8KCAf///8ICAv/CwgKCv/+Bv//////B////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKmdlTQAAAQWSURBVHja1ZnZdtsgEIYnHgxIAiJLalwrrbN1S5ql2/s/WwGtFmDhVD09nRs5lvnCMjMwP3Dmt7fnq1k7/xhoDP6vL9bygc1Ztr47BXpxnuK8kez8bTz0yzpFmLcgFV7P1FTup0IU0wx2eBxSdzHQzx4mZYwiIOjVcft6MQ/97B07ITlBFJRzdwbWF3PQN14mYsHygtbT4Ter5XgWuMzAIimoE/T7wJQKEf1sm1arFwy8mswARDJ5ZQIzCVI/haBhJmBuo72CIPXSD7094vOomhxCESKoA/TdsThC2UBJeMpHVIhi9lCO4Yhd30yh4bHbhMTaFJq6oeqhttD3fqYl0CTNhsys8pKADzyiQphpWjIhKzflZ2lCXfAwrxBg6ibUC+x7XDOY5qyOaqBfHSYiF2p2j6rSh0Osod40UA8T8lWcSYqe2AIfk2TTxnmusixT6b2DLR3q9zPYeebTGXmOe5v5Hx+ZQz10XeMDH8HNdQjTdgL3m8319fVm8w3p9CV1dpg1eIIE68NmOjd927TmzI2cNi+SFXjCGWE8/orpH+yfrrbarp7MTiXHnuX0Cf1Q3a53qEzvTXpIKhUftIlUrwti0jmwEm4uDEENlrAkKRmxDj6aSNls1fq13mC5Lw2EoW0eaRvpUJB2JjN5j87bE6AHtn9E4IRwwP38sSUW+nPzvL3Stn3eLgfddx61WRAK2qO0818/bxccPvIfTcLmsCAUVKWkVBnFBYev3d+4FMMFe2qDTNZx/z8eCsFt9I+gsfZPoX2cY8QcREKR53Vu8iZyKeXc72OhtN01+g9LQdlfhbKloWRBKPmvoKV1qb8FLReC8raE+o+gEKz6Toca1ouFVstCBY4+LJJPRZ43Ic+Ski8FHU5VkfmUL5z5zaE3Vi6K3k3M8Xy3LLUpJEJl6euZn0xxFipMB3mrP+K6ep/LvG3KSF9pSpPEyFv6jE50TZnkdS0omj+tMdJ+SLyFdKDgtaIBt2W+KGhbNoiiKy9k0tUAY4c0zMuhNHckGUx1g9pCRNGXOH2xI+890EFMA7/QY6GrdNVBJRGm67Q0D6HrkrLU3U/H0t9IoAO/hNJAVz1UFMTOh32QwiyRMt+iV/QLCDMGamayamdST6yBjnd+Zepgv5AYkJAMVMhVLrueWpouxgLQQ8kT/AKahQKDHvqLHINOJN+ALGeheuI6aJUqD7RLrYZ5Ny8gGpruR7Ma5VCXjqBZ31PDvIyQOjHPlCmYc6UfyGRXMeuCQinrm5iaV35hGgJCL0Ib+2BDXneLFofH3v4g7ErocfKxqXaPyPK7OaE7JEpjPDNOkj9+fbCLuTx4F0+Nvjw4ger40rELmdvICxl+woVMK/fPGpx0dWT6Kimjx+yBshAzBD3bxVzHBdqe/QYJUkHe1Gk3OAAAAABJRU5ErkJggg==" x="550" y="382" width="30" height="30" preserveAspectRatio="xMidYMid meet"/>
+    <use href="#logo-prometheus" x="530" y="418" width="28" height="28"/>
+
+    <text x="606" y="389" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700">HA Drift Sentinel</text>
+    <g class="chip">
+      <rect x="926" y="372" width="222" height="22" rx="6" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+      <text x="1037" y="386.5" text-anchor="middle" fill="#C2410C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600">ravindrajob/ha-drift-sentinel</text>
+    </g>
+
+    <text x="606" y="412" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6">Golden State anti-drift engine auditing Home Assistant, Zigbee2MQTT &amp; Matter.</text>
+
+    <g class="chip">
+      <rect x="606" y="429" width="146" height="23" rx="6" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+      <use href="#logo-prometheus" x="612" y="434" width="13" height="13"/>
+      <text x="630" y="444.2" fill="#C2410C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Prometheus :9418</text>
+    </g>
+    <g class="chip">
+      <rect x="760" y="429" width="88" height="23" rx="6" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+      <use href="#logo-grafana" x="766" y="434" width="13" height="13"/>
+      <text x="784" y="444.2" fill="#C2410C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Grafana</text>
+    </g>
+    <g class="chip">
+      <rect x="856" y="429" width="150" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <use href="#logo-matter" x="862" y="434" width="13" height="13"/>
+      <text x="880" y="444.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">HA · Z2M · Matter</text>
+    </g>
+    <g class="chip">
+      <rect x="1014" y="429" width="134" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="1024" y="444.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Non-root · RO</text>
+    </g>
+
+    <!-- ========== CARD 4: Matter Echo Delta Exporter (y=480..584, cy=532) ========== -->
+    <g filter="url(#cardShadow)">
+      <rect x="480" y="480" width="682" height="104" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="480" y="480" width="5" height="104" rx="2.5" fill="#4338CA"/>
+    </g>
+    <rect x="496" y="493" width="96" height="78" rx="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <use href="#logo-matter" x="506" y="507" width="48" height="48"/>
+    <use href="#logo-rust" x="562" y="503" width="22" height="22"/>
+    <use href="#logo-linux" x="562" y="537" width="22" height="22"/>
+
+    <text x="606" y="507" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.8" font-weight="700">Matter Echo Delta Exporter</text>
+    <g class="chip">
+      <rect x="888" y="490" width="260" height="22" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+      <text x="1018" y="504.5" text-anchor="middle" fill="#3730A3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">ravindrajob/matter-echo-delta-exporter</text>
+    </g>
+
+    <text x="606" y="530" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6">Passive Linux kernel BPF exporter measuring encrypted Matter UDP/5540 ACK RTT.</text>
+
+    <g class="chip">
+      <rect x="606" y="547" width="94" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <use href="#logo-rust" x="612" y="552" width="13" height="13"/>
+      <text x="630" y="562.2" fill="#1E293B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Rust std</text>
+    </g>
+    <g class="chip">
+      <rect x="708" y="547" width="130" height="23" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+      <use href="#logo-linux" x="714" y="552" width="13" height="13"/>
+      <text x="732" y="562.2" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Kernel BPF tap</text>
+    </g>
+    <g class="chip">
+      <rect x="846" y="547" width="174" height="23" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+      <text x="856" y="562.2" fill="#3730A3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">UDP/5540 · 0 Decrypt</text>
+    </g>
+    <g class="chip">
+      <rect x="1028" y="547" width="120" height="23" rx="6" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+      <use href="#logo-prometheus" x="1034" y="552" width="13" height="13"/>
+      <text x="1052" y="562.2" fill="#C2410C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Prometheus</text>
+    </g>
+
+    <!-- ==================== FOOTER BAR ==================== -->
+    <rect x="0" y="618" width="1200" height="42" fill="#F8FAFC"/>
+    <line x1="0" y1="618" x2="1200" y2="618" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="24" y="643" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">github.com/ravindrajob/home-assistant-addons</text>
+    <text x="1176" y="643" text-anchor="end" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">Install: Home Assistant → Settings → Add-ons → Add-on Store → Repositories</text>
   </g>
 
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <!-- SUBTLE FOOTER STRIP                                                     -->
-  <!-- ═══════════════════════════════════════════════════════════════════════ -->
-  <text x="36" y="578" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">github.com/ravindrajob/home-assistant-addons</text>
-  <text x="1164" y="578" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11" text-anchor="end">Settings → Add-ons → Add-on Store → Repositories → 1-Click Install</text>
+  <!-- Crisp Outer Border Frame -->
+  <rect x="0.75" y="0.75" width="1198.5" height="658.5" rx="14" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
 </svg>
